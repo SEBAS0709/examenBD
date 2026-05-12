@@ -1,0 +1,126 @@
+<%# REGISTER — Split screen layout %>
+<div class="split-layout">
+
+  <!-- LEFT PANEL -->
+  <div class="split-panel-left">
+    <div class="split-deco-circle" style="width:280px;height:280px;top:-70px;left:-70px;border-color:rgba(181,242,60,0.12)"></div>
+    <div class="split-deco-circle" style="width:160px;height:160px;bottom:100px;right:-40px;border-color:rgba(255,255,255,0.05)"></div>
+
+    <div style="display:flex;align-items:center;gap:0.6rem;position:relative">
+      <div style="width:32px;height:32px;border-radius:50%;background:#b5f23c;display:flex;align-items:center;justify-content:center;font-size:0.8rem">🔐</div>
+      <span style="font-weight:800;color:#fff;font-size:1rem">ProyectoRail</span>
+    </div>
+
+    <div style="position:relative">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem">Nueva cuenta</p>
+      <h2 style="font-size:3rem;font-weight:900;letter-spacing:-0.04em;line-height:1;color:#fff;margin-bottom:1.5rem">
+        Empieza<br>en segundos<span style="color:#b5f23c">.</span>
+      </h2>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:0.75rem">
+        <% [
+          "Encriptación bcrypt automática",
+          "Tokens de recuperación seguros",
+          "Validación en tiempo real",
+          "Sesiones persistentes opcionales"
+        ].each do |item| %>
+          <li style="display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:rgba(255,255,255,0.55)">
+            <span style="width:18px;height:18px;border-radius:50%;background:rgba(181,242,60,0.15);border:1px solid rgba(181,242,60,0.3);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#b5f23c;flex-shrink:0">✓</span>
+            <%= item %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div style="position:relative;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.25rem;background:rgba(181,242,60,0.04)">
+      <div style="display:flex;gap:0.4rem;margin-bottom:0.75rem">
+        <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,80,80,0.6)"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:rgba(255,180,0,0.6)"></div>
+        <div style="width:8px;height:8px;border-radius:50%;background:#b5f23c"></div>
+      </div>
+      <code style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.8">
+        <span style="color:#b5f23c">User</span>.create(<br>
+        &nbsp;&nbsp;email: <span style="color:#fbbf24">"tu@email.com"</span>,<br>
+        &nbsp;&nbsp;password: <span style="color:#fbbf24">"••••••••"</span><br>
+        )
+      </code>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="split-panel-right">
+    <div class="split-form-box animate-fade-up">
+
+      <div style="margin-bottom:2rem">
+        <h1 style="font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;color:#0f0e0c;margin-bottom:0.4rem">Crea tu cuenta</h1>
+        <p style="font-size:0.85rem;color:#5c5650">Únete a la plataforma, es completamente gratis</p>
+      </div>
+
+      <!-- Errors -->
+      <% if @user.errors.any? %>
+        <div style="background:rgba(239,68,68,0.06);border:1.5px solid rgba(239,68,68,0.15);border-radius:10px;padding:0.875rem 1rem;margin-bottom:1.25rem">
+          <p style="font-size:0.78rem;font-weight:700;color:#dc2626;margin-bottom:0.3rem">⚠ Errores encontrados:</p>
+          <ul style="padding-left:1rem;margin:0">
+            <% @user.errors.full_messages.each do |msg| %>
+              <li style="font-size:0.78rem;color:#dc2626"><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= form_with model: @user, url: registrations_path, style: "display:flex;flex-direction:column;gap:1.1rem" do |f| %>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#2a2724;margin-bottom:0.4rem;letter-spacing:0.04em;text-transform:uppercase">Correo electrónico</label>
+          <%= f.email_field :email_address,
+              required: true, autofocus: true,
+              placeholder: "tu@correo.com",
+              class: "input-light" %>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#2a2724;margin-bottom:0.4rem;letter-spacing:0.04em;text-transform:uppercase">Contraseña</label>
+          <%= f.password_field :password,
+              required: true,
+              placeholder: "Mínimo 8 caracteres",
+              data: { form_target: "password" },
+              class: "input-light" %>
+          <div style="margin-top:0.5rem">
+            <div style="height:2px;background:rgba(15,14,12,0.08);border-radius:99px;overflow:hidden">
+              <div class="strength-bar" data-form-target="strengthBar" style="width:0;background:#0f0e0c"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:0.3rem">
+              <span style="font-size:0.7rem;color:#5c5650" data-form-target="checkLength">✗ Mínimo 8 caracteres</span>
+              <span style="font-size:0.7rem;color:#5c5650" data-form-target="strengthLabel"></span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#2a2724;margin-bottom:0.4rem;letter-spacing:0.04em;text-transform:uppercase">Confirmar contraseña</label>
+          <%= f.password_field :password_confirmation,
+              required: true,
+              placeholder: "Repite tu contraseña",
+              data: { form_target: "confirmation" },
+              class: "input-light" %>
+          <p style="font-size:0.7rem;color:#5c5650;margin-top:0.3rem" data-form-target="checkMatch">✗ Las contraseñas no coinciden</p>
+        </div>
+
+        <%= f.submit "Crear mi cuenta →", class: "btn-ink", style: "width:100%;justify-content:center;border:none;cursor:pointer;font-size:0.9rem;margin-top:0.25rem" %>
+
+      <% end %>
+
+      <div style="display:flex;align-items:center;gap:0.75rem;margin:1.5rem 0">
+        <div style="flex:1;height:1px;background:rgba(15,14,12,0.08)"></div>
+        <span style="font-size:0.72rem;color:#5c5650">o</span>
+        <div style="flex:1;height:1px;background:rgba(15,14,12,0.08)"></div>
+      </div>
+
+      <p style="text-align:center;font-size:0.85rem;color:#5c5650">
+        ¿Ya tienes cuenta?
+        <%= link_to "Inicia sesión →", new_session_path, style: "font-weight:700;color:#0f0e0c;text-decoration:none;border-bottom:2px solid #b5f23c" %>
+      </p>
+
+    </div>
+  </div>
+
+</div>

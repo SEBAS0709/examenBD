@@ -1,0 +1,31 @@
+<%# PASSWORD RESET — centered minimal %>
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 1.5rem 3rem;background:#f4efe8">
+  <div style="width:100%;max-width:400px">
+
+    <div style="text-align:center;margin-bottom:2rem" class="animate-fade-up">
+      <div style="width:52px;height:52px;border-radius:16px;background:#0f0e0c;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 1rem">🔓</div>
+      <h1 style="font-size:1.6rem;font-weight:900;letter-spacing:-0.03em;color:#0f0e0c;margin-bottom:0.3rem">Recuperar contraseña</h1>
+      <p style="font-size:0.85rem;color:#5c5650">Te enviamos un enlace si el correo existe</p>
+    </div>
+
+    <div style="background:#fff;border:1.5px solid rgba(15,14,12,0.08);border-radius:20px;padding:2rem" class="animate-fade-up delay-100">
+      <%= form_with url: passwords_path, style: "display:flex;flex-direction:column;gap:1.1rem" do |form| %>
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#2a2724;margin-bottom:0.4rem;letter-spacing:0.04em;text-transform:uppercase">Correo electrónico</label>
+          <%= form.email_field :email_address,
+              required: true, autofocus: true,
+              autocomplete: "username",
+              placeholder: "tu@correo.com",
+              value: params[:email_address],
+              class: "input-light" %>
+        </div>
+        <p style="font-size:0.75rem;color:#5c5650;font-style:italic">Recibirás instrucciones si la cuenta existe en nuestro sistema.</p>
+        <%= form.submit "Enviar instrucciones →", class: "btn-ink", style: "width:100%;justify-content:center;border:none;cursor:pointer" %>
+      <% end %>
+    </div>
+
+    <p style="text-align:center;font-size:0.83rem;color:#5c5650;margin-top:1.25rem">
+      <%= link_to "← Volver a iniciar sesión", new_session_path, style: "color:#0f0e0c;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(15,14,12,0.2)" %>
+    </p>
+  </div>
+</div>

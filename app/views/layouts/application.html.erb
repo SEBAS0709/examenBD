@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title><%= content_for(:title) || "ProyectoRail" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="description" content="Sistema profesional de autenticación con Rails 8">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body data-controller="animations">
+
+    <div id="page-progress"></div>
+    <canvas id="particles-canvas" style="display:none"></canvas>
+    <div class="spotlight" style="display:none"></div>
+
+    <!-- ══════════ FLOATING PILL NAV ══════════ -->
+    <nav class="pill-nav" id="pill-nav">
+
+      <!-- Logo -->
+      <%= link_to root_path, class: "pill-nav-logo", style: "text-decoration:none" do %>
+        <div class="pill-nav-logo-dot">🔐</div>
+        <span class="pill-nav-logo-text">ProyectoRail</span>
+      <% end %>
+
+      <div class="pill-divider"></div>
+
+      <% if authenticated? %>
+        <div class="pill-user">
+          <span class="pill-user-dot"></span>
+          <span class="pill-user-email"><%= Current.user.email_address %></span>
+        </div>
+        <%= link_to "Salir", session_path, data: { turbo_method: :delete }, class: "pill-logout" %>
+      <% else %>
+        <%= link_to "Ingresar", new_session_path, class: "pill-link" %>
+        <%= link_to "Registrarse →", new_registration_path, class: "pill-btn" %>
+      <% end %>
+
+    </nav>
+
+    <!-- ══════════ ALERTS ══════════ -->
+    <% if notice %>
+      <div style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;max-width:320px">
+        <div class="alert-ok animate-bounce-in" style="box-shadow:0 4px 20px rgba(0,0,0,0.12)">
+          <span>✓</span>
+          <span><%= notice %></span>
+          <button onclick="this.closest('div').parentElement.remove()" style="margin-left:auto;background:none;border:none;color:inherit;cursor:pointer;font-size:1.1rem">&times;</button>
+        </div>
+      </div>
+    <% end %>
+
+    <% if alert %>
+      <div style="position:fixed;bottom:1.5rem;right:1.5rem;z-index:200;max-width:320px">
+        <div class="alert-bad animate-bounce-in" style="box-shadow:0 4px 20px rgba(0,0,0,0.1)">
+          <span>⚠</span>
+          <span><%= alert %></span>
+          <button onclick="this.closest('div').parentElement.remove()" style="margin-left:auto;background:none;border:none;color:inherit;cursor:pointer;font-size:1.1rem">&times;</button>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- ══════════ MAIN ══════════ -->
+    <main>
+      <%= yield %>
+    </main>
+
+    <!-- ══════════ FOOTER ══════════ -->
+    <footer class="site-footer">
+      <div style="max-width:1200px;margin:0 auto">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;margin-bottom:2rem">
+          <div style="display:flex;align-items:center;gap:0.6rem">
+            <div style="width:28px;height:28px;border-radius:50%;background:#b5f23c;display:flex;align-items:center;justify-content:center;font-size:0.7rem">🔐</div>
+            <span style="font-weight:800;color:#fff;font-size:0.95rem">ProyectoRail</span>
+          </div>
+          <div style="display:flex;gap:1.5rem">
+            <span style="font-size:0.78rem">Rails 8</span>
+            <span style="font-size:0.78rem">PostgreSQL</span>
+            <span style="font-size:0.78rem">bcrypt</span>
+            <span style="font-size:0.78rem">ActionMailer</span>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center">
+          <p style="font-size:0.75rem">&copy; 2026 ProyectoRail — Todos los derechos reservados.</p>
+          <div style="display:flex;align-items:center;gap:0.5rem">
+            <span style="width:6px;height:6px;border-radius:50%;background:#b5f23c;animation:blink 2s infinite"></span>
+            <span style="font-size:0.72rem">Sistemas activos</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<%# LOGIN — Split screen layout %>
+<div class="split-layout">
+
+  <!-- LEFT PANEL — Branding dark -->
+  <div class="split-panel-left">
+    <!-- Deco circles -->
+    <div class="split-deco-circle" style="width:300px;height:300px;top:-80px;right:-80px;border-color:rgba(255,255,255,0.05)"></div>
+    <div class="split-deco-circle" style="width:200px;height:200px;bottom:60px;left:-60px;border-color:rgba(181,242,60,0.15)"></div>
+
+    <!-- Top logo -->
+    <div style="display:flex;align-items:center;gap:0.6rem;position:relative">
+      <div style="width:32px;height:32px;border-radius:50%;background:#b5f23c;display:flex;align-items:center;justify-content:center;font-size:0.8rem">🔐</div>
+      <span style="font-weight:800;color:#fff;font-size:1rem">ProyectoRail</span>
+    </div>
+
+    <!-- Center content -->
+    <div style="position:relative">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem">Bienvenido de vuelta</p>
+      <h2 style="font-size:3.2rem;font-weight:900;letter-spacing:-0.04em;line-height:1;color:#fff;margin-bottom:1.5rem">
+        Tu cuenta<br>te espera<span style="color:#b5f23c">.</span>
+      </h2>
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.45);line-height:1.7;max-width:280px">
+        Accede de forma segura con encriptación bcrypt y protección CSRF de nivel empresarial.
+      </p>
+    </div>
+
+    <!-- Bottom testimonial -->
+    <div style="position:relative;border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.25rem">
+      <p style="font-size:0.8rem;color:rgba(255,255,255,0.5);line-height:1.6;margin-bottom:0.75rem">
+        "Sistema rápido, limpio y confiable. Exactamente lo que necesitaba."
+      </p>
+      <div style="display:flex;align-items:center;gap:0.6rem">
+        <div style="width:28px;height:28px;border-radius:50%;background:#b5f23c;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:800;color:#0f0e0c">U</div>
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;color:#fff;margin:0">Usuario</p>
+          <p style="font-size:0.68rem;color:rgba(255,255,255,0.3);margin:0">ProyectoRail</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL — Form -->
+  <div class="split-panel-right">
+    <div class="split-form-box animate-fade-up">
+
+      <div style="margin-bottom:2rem">
+        <h1 style="font-size:1.75rem;font-weight:900;letter-spacing:-0.03em;color:#0f0e0c;margin-bottom:0.4rem">Inicia sesión</h1>
+        <p style="font-size:0.85rem;color:#5c5650">Accede a tu cuenta para continuar</p>
+      </div>
+
+      <%= form_with url: session_url, style: "display:flex;flex-direction:column;gap:1.1rem" do |form| %>
+
+        <div>
+          <label style="display:block;font-size:0.75rem;font-weight:700;color:#2a2724;margin-bottom:0.4rem;letter-spacing:0.04em;text-transform:uppercase">Correo electrónico</label>
+          <%= form.email_field :email_address,
+              required: true, autofocus: true,
+              autocomplete: "username",
+              placeholder: "tu@correo.com",
+              value: params[:email_address],
+              class: "input-light" %>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem">
+            <label style="font-size:0.75rem;font-weight:700;color:#2a2724;letter-spacing:0.04em;text-transform:uppercase">Contraseña</label>
+            <%= link_to "¿Olvidaste?", new_password_path, style: "font-size:0.75rem;color:#5c5650;text-decoration:none;font-weight:500;border-bottom:1px solid rgba(90,85,80,0.3)" %>
+          </div>
+          <%= form.password_field :password,
+              required: true,
+              autocomplete: "current-password",
+              placeholder: "••••••••",
+              maxlength: 72,
+              class: "input-light" %>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <%= form.checkbox :remember_me, style: "width:15px;height:15px;accent-color:#0f0e0c;cursor:pointer" %>
+          <label style="font-size:0.82rem;color:#5c5650;cursor:pointer">Mantener sesión activa</label>
+        </div>
+
+        <%= form.submit "Ingresar →", class: "btn-ink", style: "width:100%;justify-content:center;border:none;cursor:pointer;font-size:0.9rem;margin-top:0.25rem" %>
+
+      <% end %>
+
+      <!-- Divider -->
+      <div style="display:flex;align-items:center;gap:0.75rem;margin:1.5rem 0">
+        <div style="flex:1;height:1px;background:rgba(15,14,12,0.08)"></div>
+        <span style="font-size:0.72rem;color:#5c5650">o</span>
+        <div style="flex:1;height:1px;background:rgba(15,14,12,0.08)"></div>
+      </div>
+
+      <p style="text-align:center;font-size:0.85rem;color:#5c5650">
+        ¿Sin cuenta aún?
+        <%= link_to "Regístrate gratis →", new_registration_path, style: "font-weight:700;color:#0f0e0c;text-decoration:none;border-bottom:2px solid #b5f23c" %>
+      </p>
+
+    </div>
+  </div>
+
+</div>
