@@ -1,0 +1,26 @@
+services:
+  - type: web_service
+    name: examenBD-web
+    env: ruby
+    branch: main
+    plan: starter
+    buildCommand: bundle install && bundle exec rails assets:precompile
+    startCommand: bundle exec rails server -p $PORT -e $RAILS_ENV
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: examenBD-db
+          property: connectionString
+
+databases:
+  - name: examenBD-db
+    engine: postgresql
+    version: 15
+    plan: starter
+    databaseName: examenBD
